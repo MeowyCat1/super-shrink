@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cwd1sl5lwqplf"]
+
+[ext_resource type="Script" uid="uid://crqjgjt43rtan" path="res://spawnarea.gd" id="1_p7d1x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmos8"]
+
+[node name="SpawnArea" type="Area2D" unique_id=807388085]
+script = ExtResource("1_p7d1x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=865491115]
+shape = SubResource("RectangleShape2D_mmos8")
+
+[connection signal="body_entered" from="." to="." method="detect_player"]
