@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://b2xg7yb7nfhhd" path="res://handjet.ttf" id="1_feb5d"]
 [ext_resource type="PackedScene" uid="uid://c8eqpqdfm7oth" path="res://player.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://cwd1sl5lwqplf" path="res://spawnarea.tscn" id="4_fc0e3"]
-[ext_resource type="AudioStream" uid="uid://r8wuulfip1bq" path="res://First Stage Revision 2.mp3" id="6_eow3j"]
+[ext_resource type="AudioStream" uid="uid://r8wuulfip1bq" path="res://First Stage Revision 2.mp3" id="6_ryrav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
 size = Vector2(553.80005, 107.20001)
@@ -446,6 +446,11 @@ terrain_set_0/terrain_2/name = "Underground"
 terrain_set_0/terrain_2/color = Color(0.23682442, 0.090494104, 1.2032688e-08, 1)
 sources/0 = SubResource("TileSetAtlasSource_feb5d")
 
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_nrw4m"]
+fade_time = 0.0
+stream_count = 1
+stream_0 = ExtResource("6_ryrav")
+
 [node name="Node2D" type="Node2D" unique_id=1899488986]
 script = ExtResource("1_7jktm")
 
@@ -511,7 +516,7 @@ camera_zoom = 2.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1283484205]
 position = Vector2(673, 315)
-stream = ExtResource("6_eow3j")
+stream = SubResource("AudioStreamPlaylist_nrw4m")
 volume_db = -10.0
 autoplay = true
 
