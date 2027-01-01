@@ -12,7 +12,7 @@ const GROW_RATIO : float = 0.1
 @onready var cast : ShapeCast2D = $ShapeCast2D
 
 func _ready() -> void:
-	print("READY")
+	print("Loaded Player")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

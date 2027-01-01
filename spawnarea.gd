@@ -4,17 +4,19 @@ class_name SpawnArea
 
 @export var level := 1
 @export var camera_zoom := 1.0
+@export var max_size : Vector2 = Vector2(10, 10)
 
-signal entered(level : int, camerazoom : float)
+signal entered(leveltojump : SpawnArea)
 
 func detect_player(body : Node2D):
 	if body is Player:
-		emit_signal("entered", level, camera_zoom)
-
+		print("Entered via detect_player")
+		emit_signal("entered", self)
+	
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	print("Loaded spawn area {0}".format([level]))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
